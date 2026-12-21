@@ -16,7 +16,7 @@ export const CONTACT = {
   phone: '010-3001-3396',
   email: 'flod202411@gmail.com',
   hours: '평일 09:00~18:00',
-  area: '서울 및 수도권',
+  area: '경기도 파주',
 }
 
 export const NAV_ITEMS = [

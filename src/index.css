@@ -46,9 +46,136 @@
   }
 }
 
+/* ───────── 버튼: hover 시 테두리를 따라 빛이 도는 효과 ───────── */
+@property --glow-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+.btn-glow {
+  position: relative;
+  isolation: isolate;
+  transition:
+    box-shadow 0.3s ease,
+    transform 0.2s ease,
+    opacity 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+.btn-glow::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 2.5px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--glow-angle),
+    transparent 0deg 150deg,
+    #ffe58a 220deg,
+    #ff9f1a 280deg,
+    #ffffff 320deg,
+    #ffc011 345deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+.btn-glow:hover,
+.btn-glow:focus-visible {
+  box-shadow:
+    0 0 0 1px rgba(229, 168, 0, 0.55),
+    0 0 26px rgba(255, 176, 0, 0.6);
+  transform: translateY(-1px);
+}
+.btn-glow:hover::after,
+.btn-glow:focus-visible::after {
+  opacity: 1;
+  animation: glow-spin 1.8s linear infinite;
+}
+@keyframes glow-spin {
+  to {
+    --glow-angle: 360deg;
+  }
+}
+
+/* ───────── 스크롤 등장 효과 ───────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ───────── 히어로 동행 카드 ───────── */
+.live-dot {
+  animation: live-pulse 1.4s ease-in-out infinite;
+}
+@keyframes live-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+.ping-ring {
+  animation: ping 1.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@keyframes ping {
+  75%,
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+.pop-in {
+  animation: pop-in 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+@keyframes pop-in {
+  from {
+    transform: scale(0);
+  }
+}
+.fade-in {
+  animation: fade-in 0.5s ease;
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.send-fly {
+  animation: send-fly 1.6s ease-in-out infinite;
+}
+@keyframes send-fly {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(3px, -3px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
   }
   *,
   *::before,

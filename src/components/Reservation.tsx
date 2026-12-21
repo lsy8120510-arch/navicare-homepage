@@ -14,7 +14,7 @@ export default function Reservation() {
         href={RESERVE_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex w-full items-center justify-center gap-2.5 rounded-[18px] bg-ink px-8 py-5 text-xl font-extrabold text-white shadow-[0_8px_30px_rgba(0,0,0,0.2)] sm:w-auto sm:px-[60px] md:text-2xl"
+        className="btn-glow inline-flex w-full items-center justify-center gap-2.5 rounded-[18px] bg-ink px-8 py-5 text-xl font-extrabold text-white shadow-[0_8px_30px_rgba(0,0,0,0.2)] sm:w-auto sm:px-[60px] md:text-2xl"
       >
         <Phone size={24} strokeWidth={2} aria-hidden="true" /> 지금 예약하기
       </a>

@@ -14,9 +14,11 @@ import Faq from './components/Faq'
 import Footer from './components/Footer'
 import ComingSoonModal from './components/ComingSoonModal'
 import { APP_DOWNLOAD_ENABLED } from './components/ui'
+import useReveal from './useReveal'
 
 export default function App() {
   const [modalOpen, setModalOpen] = useState(false)
+  useReveal()
   const openModal = useCallback(() => setModalOpen(true), [])
   const closeModal = useCallback(() => setModalOpen(false), [])
 

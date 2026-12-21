@@ -175,7 +175,7 @@ export default function AppShowcase() {
                   role="tab"
                   aria-selected={on}
                   onClick={() => selectRole(i)}
-                  className={`flex items-center justify-center gap-1.5 rounded-xl border-2 px-2 py-3 text-[15px] transition-colors sm:text-base ${
+                  className={`btn-glow flex items-center justify-center gap-1.5 rounded-xl border-2 px-2 py-3 text-[15px] transition-colors sm:text-base ${
                     on ? 'border-ink bg-ink font-bold text-white' : 'border-[#ddd] bg-white font-semibold text-[#555]'
                   }`}
                 >
@@ -214,10 +214,10 @@ export default function AppShowcase() {
           </div>
 
           <div className="mt-4 flex justify-center gap-3 lg:hidden">
-            <button onClick={() => scrollBy(-1)} aria-label="이전 화면" className="flex size-11 items-center justify-center rounded-full bg-white text-ink ring-1 ring-line">
+            <button onClick={() => scrollBy(-1)} aria-label="이전 화면" className="btn-glow flex size-11 items-center justify-center rounded-full bg-white text-ink ring-1 ring-line">
               <ChevronLeft size={22} />
             </button>
-            <button onClick={() => scrollBy(1)} aria-label="다음 화면" className="flex size-11 items-center justify-center rounded-full bg-white text-ink ring-1 ring-line">
+            <button onClick={() => scrollBy(1)} aria-label="다음 화면" className="btn-glow flex size-11 items-center justify-center rounded-full bg-white text-ink ring-1 ring-line">
               <ChevronRight size={22} />
             </button>
           </div>

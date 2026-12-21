@@ -22,15 +22,15 @@ export default function Footer({ onAppDownload }: { onAppDownload: () => void })
               나비케어가 함께합니다.
             </p>
             <div className="flex flex-wrap gap-3">
-              <a href={RESERVE_URL} target="_blank" rel="noopener noreferrer" className="rounded-[10px] bg-ink px-[22px] py-3 text-[17px] font-bold text-brand">
+              <a href={RESERVE_URL} target="_blank" rel="noopener noreferrer" className="btn-glow rounded-[10px] bg-ink px-[22px] py-3 text-[17px] font-bold text-brand">
                 예약하기
               </a>
               {APP_DOWNLOAD_ENABLED && (
-                <button onClick={onAppDownload} className="rounded-[10px] border-none bg-white px-[22px] py-3 text-[17px] font-semibold text-ink">
+                <button onClick={onAppDownload} className="btn-glow rounded-[10px] border-none bg-white px-[22px] py-3 text-[17px] font-semibold text-ink">
                   앱 다운로드
                 </button>
               )}
-              <a href={MANAGER_URL} target="_blank" rel="noopener noreferrer" className="rounded-[10px] border border-black/25 px-[22px] py-3 text-[17px] font-semibold text-brand-footer">
+              <a href={MANAGER_URL} target="_blank" rel="noopener noreferrer" className="btn-glow rounded-[10px] border border-black/25 px-[22px] py-3 text-[17px] font-semibold text-brand-footer">
                 매니저 지원
               </a>
             </div>

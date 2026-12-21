@@ -48,7 +48,7 @@ export default function Faq() {
               <button
                 onClick={() => setOpen(on ? null : i)}
                 aria-expanded={on}
-                className="flex w-full items-center justify-between gap-4 border-none bg-transparent px-5 py-5 text-left md:px-8 md:py-[26px]"
+                className="btn-glow flex w-full items-center justify-between gap-4 rounded-2xl border-none bg-transparent px-5 py-5 text-left md:px-8 md:py-[26px]"
               >
                 <span className="text-lg font-bold leading-[1.4] text-ink md:text-xl">{f.q}</span>
                 <Plus size={26} strokeWidth={2.2} aria-hidden="true" className={`shrink-0 text-brand-dark transition-transform ${on ? 'rotate-45' : ''}`} />

@@ -24,7 +24,7 @@ export default function ComingSoonModal({ open, onClose }: { open: boolean; onCl
           <h2 id="coming-soon-title" className="text-lg font-bold text-ink">
             Coming Soon
           </h2>
-          <button onClick={onClose} aria-label="닫기" className="flex size-8 items-center justify-center rounded-md text-xl text-[#666] hover:bg-soft">
+          <button onClick={onClose} aria-label="닫기" className="btn-glow flex size-8 items-center justify-center rounded-md text-xl text-[#666] hover:bg-soft">
             ×
           </button>
         </div>
@@ -32,7 +32,7 @@ export default function ComingSoonModal({ open, onClose }: { open: boolean; onCl
           <p className="text-[17px] leading-[1.7] text-[#444]">Our mobile app is coming soon</p>
         </div>
         <div className="flex justify-center border-t border-line px-6 py-5">
-          <button onClick={onClose} autoFocus className="min-w-24 rounded-[10px] bg-brand px-6 py-2.5 text-base font-bold text-ink hover:opacity-90">
+          <button onClick={onClose} autoFocus className="btn-glow min-w-24 rounded-[10px] bg-brand px-6 py-2.5 text-base font-bold text-ink hover:opacity-90">
             OK
           </button>
         </div>

@@ -66,7 +66,7 @@ export default function Audience() {
               role="tab"
               aria-selected={on}
               onClick={() => setActive(i)}
-              className={`rounded-[14px] border-2 px-2 py-3 text-base transition-all sm:px-9 sm:py-3.5 sm:text-xl ${
+              className={`btn-glow rounded-[14px] border-2 px-2 py-3 text-base transition-all sm:px-9 sm:py-3.5 sm:text-xl ${
                 on ? 'border-brand bg-brand font-extrabold text-ink' : 'border-[#ddd] bg-white font-semibold text-[#555]'
               }`}
             >
@@ -93,7 +93,7 @@ export default function Audience() {
               href={isManager ? MANAGER_URL : RESERVE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="block rounded-[14px] bg-brand px-9 py-4 text-center text-lg font-extrabold text-ink sm:inline-block md:text-xl"
+              className="btn-glow block rounded-[14px] bg-brand px-9 py-4 text-center text-lg font-extrabold text-ink sm:inline-block md:text-xl"
             >
               {isManager ? '매니저 지원하기 →' : '지금 예약하기 →'}
             </a>

@@ -33,14 +33,14 @@ export default function Header({ onAppDownload }: { onAppDownload: () => void })
             href={RESERVE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-[10px] bg-brand px-[22px] py-2.5 text-[17px] font-bold text-ink transition-opacity hover:opacity-90"
+            className="btn-glow rounded-[10px] bg-brand px-[22px] py-2.5 text-[17px] font-bold text-ink transition-opacity hover:opacity-90"
           >
             예약하기
           </a>
           {APP_DOWNLOAD_ENABLED && (
             <button
               onClick={onAppDownload}
-              className="rounded-[10px] border-2 border-brand bg-transparent px-5 py-[9px] text-[17px] font-semibold text-ink transition-colors hover:bg-yellow-50"
+              className="btn-glow rounded-[10px] border-2 border-brand bg-transparent px-5 py-[9px] text-[17px] font-semibold text-ink transition-colors hover:bg-yellow-50"
             >
               앱 다운로드
             </button>
@@ -72,7 +72,7 @@ export default function Header({ onAppDownload }: { onAppDownload: () => void })
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setOpen(false)}
-              className="rounded-[10px] bg-brand p-3 text-center text-lg font-bold text-ink"
+              className="btn-glow rounded-[10px] bg-brand p-3 text-center text-lg font-bold text-ink"
             >
               예약하기
             </a>
@@ -82,7 +82,7 @@ export default function Header({ onAppDownload }: { onAppDownload: () => void })
                   setOpen(false)
                   onAppDownload()
                 }}
-                className="w-full rounded-[10px] border-2 border-brand bg-transparent p-[11px] text-center text-lg font-semibold text-ink"
+                className="btn-glow w-full rounded-[10px] border-2 border-brand bg-transparent p-[11px] text-center text-lg font-semibold text-ink"
               >
                 앱 다운로드
               </button>

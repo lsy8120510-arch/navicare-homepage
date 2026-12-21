@@ -28,7 +28,7 @@ export default function AppDownload({ onAppDownload }: { onAppDownload: () => vo
           <button
             key={s.big}
             onClick={() => (s.url ? window.open(s.url, '_blank', 'noopener') : onAppDownload())}
-            className="flex items-center justify-center gap-2.5 rounded-2xl border-none bg-ink px-10 py-[18px] text-white shadow-[0_4px_20px_rgba(0,0,0,0.15)]"
+            className="btn-glow flex items-center justify-center gap-2.5 rounded-2xl border-none bg-ink px-10 py-[18px] text-white shadow-[0_4px_20px_rgba(0,0,0,0.15)]"
           >
             <s.icon size={28} strokeWidth={1.8} aria-hidden="true" />
             <span className="text-left">

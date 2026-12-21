@@ -28,7 +28,7 @@ export default function Manager() {
             href={MANAGER_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="block rounded-2xl bg-brand px-11 py-[18px] text-xl font-extrabold text-ink shadow-[0_4px_24px_rgba(255,192,17,0.35)] sm:inline-block md:text-[22px]"
+            className="btn-glow block rounded-2xl bg-brand px-11 py-[18px] text-xl font-extrabold text-ink shadow-[0_4px_24px_rgba(255,192,17,0.35)] sm:inline-block md:text-[22px]"
           >
             매니저 지원하기 →
           </a>

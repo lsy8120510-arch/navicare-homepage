@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { Section, SectionHeading } from './ui'
+import { Plus } from 'lucide-react'
+import { CONTACT, Section, SectionHeading } from './ui'
 
 const FAQS = [
   {
@@ -16,7 +17,7 @@ const FAQS = [
   },
   {
     q: '예약은 어떻게 하나요?',
-    a: '전화 또는 앱을 통해 예약하실 수 있습니다. 예약 시 이용자 정보, 방문 병원, 날짜와 시간을 알려주시면 담당 매니저를 배정해드립니다. 평일 09:00~18:00 운영합니다.',
+    a: `전화(${CONTACT.phone}) 또는 온라인 예약 신청서로 예약하실 수 있습니다. 예약 시 이용자 정보, 방문 병원, 날짜와 시간을 알려주시면 담당 매니저를 배정해드립니다. 평일 09:00~18:00 운영합니다.`,
   },
   {
     q: '매니저는 어떻게 지원하나요?',
@@ -50,7 +51,7 @@ export default function Faq() {
                 className="flex w-full items-center justify-between gap-4 border-none bg-transparent px-5 py-5 text-left md:px-8 md:py-[26px]"
               >
                 <span className="text-lg font-bold leading-[1.4] text-ink md:text-xl">{f.q}</span>
-                <span className={`shrink-0 text-[26px] text-brand-dark transition-transform ${on ? 'rotate-45' : ''}`}>+</span>
+                <Plus size={26} strokeWidth={2.2} aria-hidden="true" className={`shrink-0 text-brand-dark transition-transform ${on ? 'rotate-45' : ''}`} />
               </button>
               {on && (
                 <div className="px-5 pb-5 md:px-8 md:pb-[26px]">

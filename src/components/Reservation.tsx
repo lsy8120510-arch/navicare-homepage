@@ -1,4 +1,5 @@
-import { Br, RESERVE_URL, Section } from './ui'
+import { Phone } from 'lucide-react'
+import { Br, CONTACT, RESERVE_URL, Section } from './ui'
 
 export default function Reservation() {
   return (
@@ -13,11 +14,16 @@ export default function Reservation() {
         href={RESERVE_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="block rounded-[18px] bg-ink px-8 py-5 text-xl font-extrabold text-white shadow-[0_8px_30px_rgba(0,0,0,0.2)] sm:inline-block sm:px-[60px] md:text-2xl"
+        className="inline-flex w-full items-center justify-center gap-2.5 rounded-[18px] bg-ink px-8 py-5 text-xl font-extrabold text-white shadow-[0_8px_30px_rgba(0,0,0,0.2)] sm:w-auto sm:px-[60px] md:text-2xl"
       >
-        📞 지금 예약하기
+        <Phone size={24} strokeWidth={2} aria-hidden="true" /> 지금 예약하기
       </a>
-      <p className="mt-5 text-base font-medium text-brand-ink md:text-lg">평일 09:00 ~ 18:00 · 상담 후 예약 진행</p>
+      <p className="mt-5 text-base font-medium text-brand-ink md:text-lg">
+        평일 09:00 ~ 18:00 · 상담 후 예약 진행 · 전화 상담{' '}
+        <a href={`tel:${CONTACT.phone}`} className="font-bold text-ink underline underline-offset-4">
+          {CONTACT.phone}
+        </a>
+      </p>
     </Section>
   )
 }

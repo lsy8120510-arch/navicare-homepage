@@ -4,7 +4,7 @@ import Hero from './components/Hero'
 import Service from './components/Service'
 import Process from './components/Process'
 import Audience from './components/Audience'
-import AppReport from './components/AppReport'
+import AppShowcase from './components/AppShowcase'
 import Philosophy from './components/Philosophy'
 import Manager from './components/Manager'
 import Reservation from './components/Reservation'
@@ -13,6 +13,7 @@ import Trust from './components/Trust'
 import Faq from './components/Faq'
 import Footer from './components/Footer'
 import ComingSoonModal from './components/ComingSoonModal'
+import { APP_DOWNLOAD_ENABLED } from './components/ui'
 
 export default function App() {
   const [modalOpen, setModalOpen] = useState(false)
@@ -27,16 +28,16 @@ export default function App() {
         <Service />
         <Process />
         <Audience />
-        <AppReport onAppDownload={openModal} />
+        <AppShowcase />
         <Philosophy />
         <Manager />
         <Reservation />
-        <AppDownload onAppDownload={openModal} />
+        {APP_DOWNLOAD_ENABLED && <AppDownload onAppDownload={openModal} />}
         <Trust />
         <Faq />
       </main>
       <Footer onAppDownload={openModal} />
-      <ComingSoonModal open={modalOpen} onClose={closeModal} />
+      {APP_DOWNLOAD_ENABLED && <ComingSoonModal open={modalOpen} onClose={closeModal} />}
     </div>
   )
 }

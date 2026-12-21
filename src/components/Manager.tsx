@@ -1,10 +1,11 @@
-import { Badge, MANAGER_URL, Section } from './ui'
+import { ClipboardList, HeartHandshake, Smartphone, Sprout } from 'lucide-react'
+import { Badge, IconTile, MANAGER_URL, Section } from './ui'
 
 const PERKS = [
-  { icon: '💛', title: '의미 있는 돌봄 일자리', desc: '어르신의 병원길을 함께하며 실질적인 도움을 드리는 보람 있는 역할입니다.' },
-  { icon: '📋', title: '체계적인 운영 시스템', desc: '나비케어의 체계적인 매니저 관리 시스템 안에서 안전하게 활동합니다.' },
-  { icon: '📱', title: '앱 기반 전문 업무', desc: '앱으로 배정·리포트·소통을 처리하며 전문적으로 서비스를 수행합니다.' },
-  { icon: '🌱', title: '지역사회 기여', desc: '내 지역에서 이웃을 돕는 의미 있고 보람 있는 사회적 역할입니다.' },
+  { icon: HeartHandshake, title: '의미 있는 돌봄 일자리', desc: '어르신의 병원길을 함께하며 실질적인 도움을 드리는 보람 있는 역할입니다.' },
+  { icon: ClipboardList, title: '체계적인 운영 시스템', desc: '나비케어의 체계적인 매니저 관리 시스템 안에서 안전하게 활동합니다.' },
+  { icon: Smartphone, title: '앱 기반 전문 업무', desc: '앱으로 배정·리포트·소통을 처리하며 전문적으로 서비스를 수행합니다.' },
+  { icon: Sprout, title: '지역사회 기여', desc: '내 지역에서 이웃을 돕는 의미 있고 보람 있는 사회적 역할입니다.' },
 ]
 
 export default function Manager() {
@@ -12,7 +13,9 @@ export default function Manager() {
     <Section id="manager" className="bg-soft">
       <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
         <div className="text-center lg:text-left">
-          <Badge className="mb-5">🟡 상시 모집 중</Badge>
+          <Badge className="mb-5">
+            <span className="mr-1.5 inline-block size-2 -translate-y-px rounded-full bg-brand-dark align-middle" />상시 모집 중
+          </Badge>
           <h2 className="mb-5 text-[clamp(26px,4vw,46px)] font-black leading-[1.3] tracking-[-0.5px] text-ink">
             나비케어 매니저
             <br />
@@ -34,7 +37,7 @@ export default function Manager() {
         <div className="grid gap-4 sm:grid-cols-2 md:gap-5 lg:grid-cols-1">
           {PERKS.map((p) => (
             <div key={p.title} className="flex items-start gap-4 rounded-[18px] border border-line bg-white p-6 shadow-[0_2px_12px_rgba(0,0,0,0.04)] md:gap-[18px] md:p-7">
-              <span className="shrink-0 text-[32px]">{p.icon}</span>
+              <IconTile icon={p.icon} />
               <div>
                 <div className="mb-1.5 text-xl font-extrabold text-ink md:text-[21px]">{p.title}</div>
                 <div className="text-base leading-[1.6] text-[#555] md:text-[17px]">{p.desc}</div>

@@ -1,22 +1,23 @@
+import { Check, ClipboardCheck, Hospital, Search } from 'lucide-react'
 import { Section, SectionHeading } from './ui'
 
 const STEPS = [
   {
     num: '01',
     title: '대상자 발굴',
-    icon: '🔍',
+    icon: Search,
     items: ['지역 복지기관·병원·주민센터 네트워크 협력', '찾아가는 서비스 홍보 진행', '사전 상담 및 건강·이동 상태 파악'],
   },
   {
     num: '02',
     title: '전문 동행 수행',
-    icon: '🏥',
+    icon: Hospital,
     items: ['거주지 픽업 출발', '접수·수납·검사·진료 전 과정 동행', '처방 정보 기록 및 약무 보조', '안전 귀가 지원'],
   },
   {
     num: '03',
     title: '사후 관리',
-    icon: '📲',
+    icon: ClipboardCheck,
     items: ['보호자용 디지털 리포트 즉시 송부', '간헐적 돌봄 및 디지털 케어 서비스 연계', '필요 시 재방문 예약 지원'],
   },
 ]
@@ -46,14 +47,14 @@ export default function Process() {
                 <div className="mb-6 flex items-center gap-4 md:mb-8">
                   <div className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-brand text-xl font-black text-ink">{s.num}</div>
                   <div>
-                    <div className="mb-0.5 text-[26px]">{s.icon}</div>
+                    <s.icon size={24} strokeWidth={1.8} className="mb-1 text-brand-dark" aria-hidden="true" />
                     <div className="text-xl font-extrabold text-ink md:text-[22px]">{s.title}</div>
                   </div>
                 </div>
                 <ul className="flex flex-col gap-3 md:gap-4">
                   {s.items.map((item) => (
                     <li key={item} className="flex items-start gap-3">
-                      <span className="mt-px shrink-0 text-lg font-bold text-brand-dark">✓</span>
+                      <Check size={20} strokeWidth={2.4} className="mt-[3px] shrink-0 text-brand-dark" aria-hidden="true" />
                       <span className="text-[17px] leading-[1.6] text-[#444] md:text-lg">{item}</span>
                     </li>
                   ))}

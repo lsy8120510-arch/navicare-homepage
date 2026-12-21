@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import logo from '../assets/navicare-logo.png'
-import { NAV_ITEMS, RESERVE_URL } from './ui'
+import { APP_DOWNLOAD_ENABLED, NAV_ITEMS, RESERVE_URL } from './ui'
 
 export default function Header({ onAppDownload }: { onAppDownload: () => void }) {
   const [open, setOpen] = useState(false)
@@ -37,12 +37,14 @@ export default function Header({ onAppDownload }: { onAppDownload: () => void })
           >
             예약하기
           </a>
-          <button
-            onClick={onAppDownload}
-            className="rounded-[10px] border-2 border-brand bg-transparent px-5 py-[9px] text-[17px] font-semibold text-ink transition-colors hover:bg-yellow-50"
-          >
-            앱 다운로드
-          </button>
+          {APP_DOWNLOAD_ENABLED && (
+            <button
+              onClick={onAppDownload}
+              className="rounded-[10px] border-2 border-brand bg-transparent px-5 py-[9px] text-[17px] font-semibold text-ink transition-colors hover:bg-yellow-50"
+            >
+              앱 다운로드
+            </button>
+          )}
         </div>
 
         <button
@@ -64,7 +66,7 @@ export default function Header({ onAppDownload }: { onAppDownload: () => void })
               {item.label}
             </a>
           ))}
-          <div className="mt-3 grid gap-3 sm:grid-cols-2">
+          <div className={`mt-3 grid gap-3 ${APP_DOWNLOAD_ENABLED ? 'sm:grid-cols-2' : ''}`}>
             <a
               href={RESERVE_URL}
               target="_blank"
@@ -74,15 +76,17 @@ export default function Header({ onAppDownload }: { onAppDownload: () => void })
             >
               예약하기
             </a>
-            <button
-              onClick={() => {
-                setOpen(false)
-                onAppDownload()
-              }}
-              className="w-full rounded-[10px] border-2 border-brand bg-transparent p-[11px] text-center text-lg font-semibold text-ink"
-            >
-              앱 다운로드
-            </button>
+            {APP_DOWNLOAD_ENABLED && (
+              <button
+                onClick={() => {
+                  setOpen(false)
+                  onAppDownload()
+                }}
+                className="w-full rounded-[10px] border-2 border-brand bg-transparent p-[11px] text-center text-lg font-semibold text-ink"
+              >
+                앱 다운로드
+              </button>
+            )}
           </div>
         </div>
       )}

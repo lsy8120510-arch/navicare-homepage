@@ -1,18 +1,19 @@
-import { Br, Section, SectionHeading } from './ui'
+import { Accessibility, CalendarClock, Route } from 'lucide-react'
+import { Br, IconTile, Section, SectionHeading } from './ui'
 
 const PAINS = [
   {
-    icon: '😔',
+    icon: Accessibility,
     title: '혼자 가기 어려운 병원길',
     desc: '고령이나 거동이 불편한 분들은 병원 이동 자체가 큰 부담입니다. 접수, 검사, 처방까지 혼자 처리하기 쉽지 않습니다.',
   },
   {
-    icon: '😟',
+    icon: CalendarClock,
     title: '직접 동행하지 못하는 보호자',
     desc: '바쁜 일상 속에서 매번 가족의 병원에 함께하기 어렵습니다. 그래서 걱정이 쌓일 수밖에 없습니다.',
   },
   {
-    icon: '😰',
+    icon: Route,
     title: '복잡한 병원 과정의 혼란',
     desc: '픽업, 접수, 진료, 검사, 처방, 귀가까지. 모르면 헤매기 쉬운 병원의 복잡한 절차들이 부담입니다.',
   },
@@ -39,7 +40,9 @@ export default function Service() {
       <div className="mb-12 grid gap-5 md:mb-16 md:grid-cols-3 md:gap-6">
         {PAINS.map((p) => (
           <div key={p.title} className="rounded-[20px] border border-line bg-white px-6 py-8 shadow-[0_2px_20px_rgba(0,0,0,0.04)] md:px-[30px] md:py-9">
-            <div className="mb-4 text-[40px]">{p.icon}</div>
+            <div className="mb-5">
+              <IconTile icon={p.icon} size="lg" />
+            </div>
             <h3 className="mb-3 text-xl font-extrabold leading-[1.4] text-ink lg:text-[22px]">{p.title}</h3>
             <p className="text-[17px] leading-[1.8] text-[#555] lg:text-lg">{p.desc}</p>
           </div>

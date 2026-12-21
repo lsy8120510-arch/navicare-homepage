@@ -1,7 +1,13 @@
 import logo from '../assets/navicare-logo.png'
-import { MANAGER_URL, NAV_ITEMS, RESERVE_URL } from './ui'
+import { Clock, Mail, MapPin, Phone } from 'lucide-react'
+import { APP_DOWNLOAD_ENABLED, CONTACT, MANAGER_URL, NAV_ITEMS, RESERVE_URL } from './ui'
 
-const CONTACTS = ['📞 1588-0000', '✉️ hello@nabicare.kr', '🕐 평일 09:00~18:00', '📍 서울 및 수도권']
+const CONTACTS = [
+  { icon: Phone, text: CONTACT.phone, href: `tel:${CONTACT.phone}` },
+  { icon: Mail, text: CONTACT.email, href: `mailto:${CONTACT.email}` },
+  { icon: Clock, text: CONTACT.hours },
+  { icon: MapPin, text: CONTACT.area },
+]
 
 export default function Footer({ onAppDownload }: { onAppDownload: () => void }) {
   return (
@@ -19,9 +25,11 @@ export default function Footer({ onAppDownload }: { onAppDownload: () => void })
               <a href={RESERVE_URL} target="_blank" rel="noopener noreferrer" className="rounded-[10px] bg-ink px-[22px] py-3 text-[17px] font-bold text-brand">
                 예약하기
               </a>
-              <button onClick={onAppDownload} className="rounded-[10px] border-none bg-white px-[22px] py-3 text-[17px] font-semibold text-ink">
-                앱 다운로드
-              </button>
+              {APP_DOWNLOAD_ENABLED && (
+                <button onClick={onAppDownload} className="rounded-[10px] border-none bg-white px-[22px] py-3 text-[17px] font-semibold text-ink">
+                  앱 다운로드
+                </button>
+              )}
               <a href={MANAGER_URL} target="_blank" rel="noopener noreferrer" className="rounded-[10px] border border-black/25 px-[22px] py-3 text-[17px] font-semibold text-brand-footer">
                 매니저 지원
               </a>
@@ -45,8 +53,15 @@ export default function Footer({ onAppDownload }: { onAppDownload: () => void })
             <h4 className="mb-4 text-base font-bold tracking-[0.5px] text-ink">연락처</h4>
             <ul className="flex flex-col gap-3">
               {CONTACTS.map((c) => (
-                <li key={c} className="text-[17px] text-brand-ink">
-                  {c}
+                <li key={c.text} className="flex items-center gap-2.5 text-[17px] text-brand-ink">
+                  <c.icon size={18} strokeWidth={1.9} className="shrink-0" aria-hidden="true" />
+                  {c.href ? (
+                    <a href={c.href} className="break-all hover:underline">
+                      {c.text}
+                    </a>
+                  ) : (
+                    c.text
+                  )}
                 </li>
               ))}
             </ul>

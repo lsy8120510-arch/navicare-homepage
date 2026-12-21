@@ -1,9 +1,10 @@
-import { Br, MANAGER_URL, RESERVE_URL } from './ui'
+import { Check, Hospital, MapPin, Send, ShieldCheck, Smartphone } from 'lucide-react'
+import { APP_DOWNLOAD_ENABLED, Br, MANAGER_URL, RESERVE_URL } from './ui'
 
 const HIGHLIGHTS = [
-  { icon: '🏥', text: '전 과정 동행' },
-  { icon: '📱', text: '실시간 앱 리포트' },
-  { icon: '🛡️', text: '신뢰할 수 있는 서비스' },
+  { icon: Hospital, text: '전 과정 동행' },
+  { icon: Smartphone, text: '실시간 앱 리포트' },
+  { icon: ShieldCheck, text: '신뢰할 수 있는 서비스' },
 ]
 
 const STEPS = [
@@ -46,12 +47,21 @@ export default function Hero({ onAppDownload }: { onAppDownload: () => void }) {
             >
               지금 예약하기
             </a>
-            <button
-              onClick={onAppDownload}
-              className="rounded-[14px] border-none bg-ink px-8 py-4 text-lg font-bold text-white transition-opacity hover:opacity-80 md:text-xl"
-            >
-              앱 다운로드
-            </button>
+            {APP_DOWNLOAD_ENABLED ? (
+              <button
+                onClick={onAppDownload}
+                className="rounded-[14px] border-none bg-ink px-8 py-4 text-lg font-bold text-white transition-opacity hover:opacity-80 md:text-xl"
+              >
+                앱 다운로드
+              </button>
+            ) : (
+              <a
+                href="#app"
+                className="rounded-[14px] bg-ink px-8 py-4 text-center text-lg font-bold text-white transition-opacity hover:opacity-80 md:text-xl"
+              >
+                앱 기능 보기
+              </a>
+            )}
             <a
               href={MANAGER_URL}
               target="_blank"
@@ -65,7 +75,7 @@ export default function Hero({ onAppDownload }: { onAppDownload: () => void }) {
           <div className="mt-10 flex flex-wrap justify-center gap-x-6 gap-y-3 lg:justify-start">
             {HIGHLIGHTS.map((h) => (
               <div key={h.text} className="flex items-center gap-2">
-                <span className="text-[22px]">{h.icon}</span>
+                <h.icon size={22} strokeWidth={1.8} className="text-brand-dark" aria-hidden="true" />
                 <span className="text-base font-semibold text-[#555] md:text-[17px]">{h.text}</span>
               </div>
             ))}
@@ -76,7 +86,9 @@ export default function Hero({ onAppDownload }: { onAppDownload: () => void }) {
         <div className="relative flex justify-center">
           <div className="w-full max-w-[380px] rounded-[28px] border border-[#f0f0f0] bg-white p-6 shadow-[0_20px_80px_rgba(0,0,0,0.08)] sm:p-8">
             <div className="mb-5 rounded-2xl bg-brand-50 p-5 sm:p-6">
-              <div className="mb-3 text-[15px] font-semibold text-brand-ink">📍 오늘 동행 현황</div>
+              <div className="mb-3 flex items-center gap-1.5 text-[15px] font-semibold text-brand-ink">
+                <MapPin size={16} strokeWidth={2} aria-hidden="true" /> 오늘 동행 현황
+              </div>
               <div className="mb-1.5 text-xl font-extrabold text-ink sm:text-[22px]">서울아산병원 내과</div>
               <div className="mb-3.5 text-base text-[#555]">김영순 님 · 오전 10:30 예약</div>
               <div className="flex items-center gap-2">
@@ -92,7 +104,7 @@ export default function Hero({ onAppDownload }: { onAppDownload: () => void }) {
                   <span
                     className={`flex size-8 shrink-0 items-center justify-center rounded-full text-sm ${on ? 'bg-brand' : 'bg-[#f0f0f0] opacity-50'}`}
                   >
-                    {s.done ? '✓' : s.active ? '●' : '○'}
+                    {s.done ? <Check size={16} strokeWidth={2.6} /> : s.active ? <span className="size-2.5 rounded-full bg-ink" /> : <span className="size-2.5 rounded-full border-2 border-[#999]" />}
                   </span>
                   <span className={`flex-1 text-base sm:text-[17px] ${s.active ? 'font-bold text-ink' : 'font-medium text-[#666]'}`}>
                     {s.step}
@@ -102,8 +114,8 @@ export default function Hero({ onAppDownload }: { onAppDownload: () => void }) {
               )
             })}
 
-            <div className="mt-4 rounded-xl bg-brand px-5 py-3.5 text-center text-base font-bold text-ink sm:text-[17px]">
-              📲 보호자에게 실시간 전송 중
+            <div className="mt-4 flex items-center justify-center gap-2 rounded-xl bg-brand px-5 py-3.5 text-center text-base font-bold text-ink sm:text-[17px]">
+              <Send size={18} strokeWidth={2} aria-hidden="true" /> 보호자에게 실시간 전송 중
             </div>
           </div>
         </div>

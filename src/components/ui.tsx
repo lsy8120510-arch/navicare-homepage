@@ -1,13 +1,29 @@
-import type { ReactNode } from 'react'
+import type { ComponentType, ReactNode, SVGProps } from 'react'
 
 export const RESERVE_URL = 'https://form.naver.com/response/OsvT6O5P33'
 export const MANAGER_URL = 'https://form.naver.com/response/05H3bGb22y4WhuHhLdKwJw'
+
+/**
+ * 앱 다운로드 노출 스위치
+ * 앱 마켓 출시 후 true 로 바꾸면 헤더·히어로·푸터의 '앱 다운로드' 버튼과
+ * 앱 다운로드 섹션이 다시 나타납니다. 스토어 주소도 함께 넣어 주세요.
+ */
+export const APP_DOWNLOAD_ENABLED = false
+export const APP_STORE_URL = ''
+export const PLAY_STORE_URL = ''
+
+export const CONTACT = {
+  phone: '010-3001-3396',
+  email: 'flod202411@gmail.com',
+  hours: '평일 09:00~18:00',
+  area: '서울 및 수도권',
+}
 
 export const NAV_ITEMS = [
   { label: '서비스 소개', href: '#service' },
   { label: '이용 대상', href: '#audience' },
   { label: '이용 절차', href: '#process' },
-  { label: '앱 리포트', href: '#app' },
+  { label: '앱 소개', href: '#app' },
   { label: '매니저 모집', href: '#manager' },
 ]
 
@@ -80,3 +96,29 @@ export function ExternalButton({
 
 /** 모바일에서만 숨기는 줄바꿈 (좁은 화면에선 자연스럽게 흐르도록) */
 export const Br = () => <br className="hidden sm:block" />
+
+export type Icon = ComponentType<SVGProps<SVGSVGElement> & { size?: number | string; strokeWidth?: number | string }>
+
+/** 통일된 라인 아이콘 타일 */
+export function IconTile({
+  icon: I,
+  tone = 'soft',
+  size = 'md',
+}: {
+  icon: Icon
+  tone?: 'soft' | 'brand' | 'white'
+  size?: 'sm' | 'md' | 'lg'
+}) {
+  const box = { sm: 'size-10 rounded-xl', md: 'size-12 rounded-[14px]', lg: 'size-14 rounded-2xl' }[size]
+  const px = { sm: 20, md: 24, lg: 28 }[size]
+  const color = {
+    soft: 'bg-brand-50 text-brand-ink ring-1 ring-brand-100',
+    brand: 'bg-brand text-ink',
+    white: 'bg-white text-brand-ink ring-1 ring-line',
+  }[tone]
+  return (
+    <span className={`flex shrink-0 items-center justify-center ${box} ${color}`}>
+      <I size={px} strokeWidth={1.8} aria-hidden="true" />
+    </span>
+  )
+}

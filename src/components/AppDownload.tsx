@@ -1,15 +1,16 @@
-import { Badge, Br, Section } from './ui'
+import { Bell, CalendarCheck, Download, FileText, MessageCircle, Smartphone } from 'lucide-react'
+import { APP_STORE_URL, Badge, Br, PLAY_STORE_URL, Section } from './ui'
 
 const STORES = [
-  { icon: '🍎', small: 'Download on the', big: 'App Store' },
-  { icon: '🤖', small: 'GET IT ON', big: 'Google Play' },
+  { icon: Smartphone, small: 'Download on the', big: 'App Store', url: APP_STORE_URL },
+  { icon: Download, small: 'GET IT ON', big: 'Google Play', url: PLAY_STORE_URL },
 ]
 
 const PERKS = [
-  { icon: '📲', text: '실시간 알림' },
-  { icon: '📋', text: '리포트 확인' },
-  { icon: '💬', text: '매니저 소통' },
-  { icon: '📅', text: '예약 관리' },
+  { icon: Bell, text: '실시간 알림' },
+  { icon: FileText, text: '리포트 확인' },
+  { icon: MessageCircle, text: '매니저 소통' },
+  { icon: CalendarCheck, text: '예약 관리' },
 ]
 
 export default function AppDownload({ onAppDownload }: { onAppDownload: () => void }) {
@@ -26,10 +27,10 @@ export default function AppDownload({ onAppDownload }: { onAppDownload: () => vo
         {STORES.map((s) => (
           <button
             key={s.big}
-            onClick={onAppDownload}
+            onClick={() => (s.url ? window.open(s.url, '_blank', 'noopener') : onAppDownload())}
             className="flex items-center justify-center gap-2.5 rounded-2xl border-none bg-ink px-10 py-[18px] text-white shadow-[0_4px_20px_rgba(0,0,0,0.15)]"
           >
-            <span className="text-[28px]">{s.icon}</span>
+            <s.icon size={28} strokeWidth={1.8} aria-hidden="true" />
             <span className="text-left">
               <span className="block text-[13px] font-medium text-[#aaa]">{s.small}</span>
               <span className="block text-xl font-extrabold">{s.big}</span>
@@ -41,7 +42,9 @@ export default function AppDownload({ onAppDownload }: { onAppDownload: () => vo
       <div className="mx-auto grid max-w-md grid-cols-2 gap-6 sm:flex sm:max-w-none sm:flex-wrap sm:justify-center sm:gap-8">
         {PERKS.map((p) => (
           <div key={p.text} className="flex flex-col items-center gap-2">
-            <span className="text-4xl">{p.icon}</span>
+            <span className="flex size-14 items-center justify-center rounded-2xl bg-brand-50 text-brand-ink ring-1 ring-brand-100">
+              <p.icon size={28} strokeWidth={1.8} aria-hidden="true" />
+            </span>
             <span className="text-[17px] font-semibold text-[#444] md:text-lg">{p.text}</span>
           </div>
         ))}

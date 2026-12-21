@@ -14,7 +14,7 @@ export default function Hero({ onAppDownload }: { onAppDownload: () => void }) {
       <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2">
         <div className="text-center lg:text-left">
           <span className="mb-6 inline-block rounded-full bg-brand-100 px-[18px] py-1.5 text-[15px] font-bold text-brand-ink md:text-base">
-            병원동행 전문 서비스
+            파주·경기도 병원동행 전문 서비스
           </span>
           <h1 className="mb-6 text-[clamp(34px,5vw,58px)] font-black leading-[1.25] tracking-[-1px] text-ink">
             혼자가 아닌,

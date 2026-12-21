@@ -22,7 +22,7 @@ export default function Manager() {
             지금 함께하세요
           </h2>
           <p className="mx-auto mb-9 max-w-xl text-[17px] leading-[1.8] text-[#555] md:text-xl lg:mx-0">
-            돌봄과 의료동행에 관심 있으신 분이라면 누구든 환영합니다. 지역사회에 기여하면서 의미 있게 성장할 수 있는 역할입니다.
+            돌봄과 의료동행에 관심 있으신 분이라면 누구든 환영합니다. 파주·경기도 지역에서 병원동행 매니저로 취업해, 지역사회에 기여하면서 의미 있게 성장할 수 있는 일자리입니다.
           </p>
           <a
             href={MANAGER_URL}

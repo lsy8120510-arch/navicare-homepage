@@ -1,0 +1,59 @@
+@import 'tailwindcss';
+
+/* 나비케어 브랜드 토큰 (원본 Figma 사이트 값 그대로) */
+@theme {
+  --font-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  --color-brand: #ffc011;
+  --color-brand-dark: #e5a800;
+  --color-brand-50: #fff8e1;
+  --color-brand-100: #fff3cc;
+  --color-brand-ink: #7a5800;
+  --color-brand-deep: #4a3000;
+  --color-brand-footer: #5a3e00;
+  --color-ink: #1a1a1a;
+  --color-soft: #f8f8f8;
+  --color-line: #eeeeee;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background: #fff;
+    /* 한글 반응형 줄바꿈: 단어 중간에서 끊기지 않게 */
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  button {
+    font: inherit;
+    cursor: pointer;
+  }
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-brand-dark);
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

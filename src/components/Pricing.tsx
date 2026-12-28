@@ -23,7 +23,7 @@ const EXTRA = [
 
 const REGULAR = [
   { label: '주 3회', calc: '90,000원 × 3회', price: '270,000' },
-  { label: '월 12회', calc: '90,000원 × 12회', price: '1,080,000' },
+  { label: '월 12회', calc: '90,000원 × 12회', discount: '5% 할인 (-54,000원)', before: '1,080,000', price: '1,026,000' },
 ]
 
 const INCLUDED = [
@@ -128,15 +128,19 @@ export default function Pricing() {
                 <div>
                   <div className="text-[17px] font-bold text-ink">{r.label}</div>
                   <div className="text-[15px] text-[#666]">{r.calc}</div>
+                  {r.discount && (
+                    <span className="mt-1.5 inline-block rounded-full bg-[#fee2e2] px-2.5 py-0.5 text-[13px] font-bold text-[#dc2626]">{r.discount}</span>
+                  )}
                 </div>
                 <div className="text-right">
+                  {r.before && <div className="text-[15px] text-[#999] line-through tabular-nums">{r.before}원</div>}
                   <span className="text-2xl font-black text-ink tabular-nums">{r.price}</span>
                   <span className={`ml-0.5 ${won}`}>원</span>
                 </div>
               </li>
             ))}
           </ul>
-          <p className="mt-4 text-[15px] leading-relaxed text-[#666]">※ 별도 할인이나 정기권 혜택을 적용하지 않은 단순 합산 금액입니다.</p>
+          <p className="mt-4 text-[15px] leading-relaxed text-[#666]">※ 혈액투석 동행(5시간) 12회 이용 시마다 해당 12회 요금에 5% 할인을 적용합니다.</p>
         </div>
       </div>
 

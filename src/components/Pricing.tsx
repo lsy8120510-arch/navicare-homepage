@@ -51,7 +51,7 @@ export default function Pricing() {
         안심하고 이용하세요
       </SectionHeading>
 
-      {/* 1·2. 기본 요금 */}
+      {/* 1·3. 일반 병원동행 · 추가 요금 */}
       <div className="mb-5 grid gap-5 md:mb-6 lg:grid-cols-[1.4fr_1fr] lg:gap-6">
         <div className={`${card} border-2 border-brand`}>
           <div className="mb-6 flex items-center gap-3">
@@ -73,38 +73,11 @@ export default function Pricing() {
         </div>
 
         <div className={card}>
-          <div className="mb-6 flex items-center gap-3">
-            <IconTile icon={Droplet} />
-            <div>
-              <h3 className="text-xl font-extrabold text-ink md:text-2xl">혈액투석 동행</h3>
-              <p className="text-[15px] text-[#666]">1회 이용요금</p>
-            </div>
-          </div>
-          <ul className="flex flex-col gap-3">
-            {DIALYSIS.map((d) => (
-              <li key={d.label} className="flex items-center justify-between gap-3 rounded-2xl bg-soft px-5 py-4">
-                <div>
-                  <div className="text-[17px] font-bold text-ink">{d.label}</div>
-                  <div className="text-[15px] text-[#666]">{d.time}</div>
-                </div>
-                <div className="text-right">
-                  <span className="text-2xl font-black text-ink tabular-nums">{d.price}</span>
-                  <span className={`ml-0.5 ${won}`}>원</span>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-
-      {/* 3·4. 추가 요금 · 정기 투석 예시 */}
-      <div className="mb-5 grid gap-5 md:mb-6 lg:grid-cols-2 lg:gap-6">
-        <div className={card}>
           <div className="mb-5 flex items-center gap-3">
             <IconTile icon={Timer} />
             <h3 className="text-xl font-extrabold text-ink md:text-[22px]">추가 이용요금</h3>
           </div>
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3 lg:grid-cols-2">
             {EXTRA.map((e) => (
               <div key={e.time} className="rounded-2xl border border-line px-1 py-4 text-center">
                 <div className="mb-1 flex items-center justify-center gap-1 text-[15px] font-semibold text-[#555]">
@@ -117,10 +90,37 @@ export default function Pricing() {
           <p className="mt-4 text-[15px] leading-relaxed text-[#666]">※ 기본 이용시간 초과 시 15분 단위로 추가 요금을 적용합니다.</p>
         </div>
 
+      </div>
+
+      {/* 2·4. 혈액투석 동행 · 정기 혈액투석 */}
+      <div className="mb-5 grid gap-5 md:mb-6 lg:grid-cols-2 lg:gap-6">
+        <div className={card}>
+          <div className="mb-6 flex items-center gap-3">
+            <IconTile icon={Droplet} tone="brand" />
+            <div>
+              <h3 className="text-xl font-extrabold text-ink md:text-2xl">혈액투석 동행</h3>
+              <p className="text-[15px] text-[#666]">1회 이용요금</p>
+            </div>
+          </div>
+          <ul className="flex flex-col gap-3">
+            {DIALYSIS.map((d) => (
+              <li key={d.label} className="flex items-center justify-between gap-3 rounded-2xl bg-brand-50 px-5 py-4 ring-1 ring-brand-100">
+                <div>
+                  <div className="text-[17px] font-bold text-ink">{d.label}</div>
+                  <div className="text-[15px] text-[#666]">{d.time}</div>
+                </div>
+                <div className="text-right">
+                  <span className="text-2xl font-black text-ink tabular-nums">{d.price}</span>
+                  <span className={`ml-0.5 ${won}`}>원</span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
         <div className={card}>
           <div className="mb-5 flex items-center gap-3">
             <IconTile icon={Repeat} />
-            <h3 className="text-xl font-extrabold text-ink md:text-[22px]">정기 혈액투석 이용금액 예시</h3>
+            <h3 className="text-xl font-extrabold text-ink md:text-[22px]">정기 혈액투석 이용금액</h3>
           </div>
           <ul className="flex flex-col gap-3">
             {REGULAR.map((r) => (

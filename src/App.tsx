@@ -8,6 +8,7 @@ import AppShowcase from './components/AppShowcase'
 import Philosophy from './components/Philosophy'
 import Manager from './components/Manager'
 import Reservation from './components/Reservation'
+import Pricing from './components/Pricing'
 import AppDownload from './components/AppDownload'
 import Trust from './components/Trust'
 import Faq from './components/Faq'
@@ -33,6 +34,7 @@ export default function App() {
         <AppShowcase />
         <Philosophy />
         <Manager />
+        <Pricing />
         <Reservation />
         {APP_DOWNLOAD_ENABLED && <AppDownload onAppDownload={openModal} />}
         <Trust />

@@ -25,6 +25,7 @@ export const NAV_ITEMS = [
   { label: '이용 절차', href: '#process' },
   { label: '앱 소개', href: '#app' },
   { label: '매니저 모집', href: '#manager' },
+  { label: '이용 요금', href: '#pricing' },
 ]
 
 /** 섹션 상단의 노란 알약 라벨 */
